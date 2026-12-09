@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.11.0
+
+The watchdog now reports problems to Dhoop instead of opening support sessions, so one problem no longer turns into many tickets.
+
+- **With Auto-support on, the watchdog reports what it finds to Dhoop** as one up-to-date list, and a technician decides whether to start a session about it. It never turns Support on by itself any more. With Auto-support on and Dhoop's access Off, the add-on keeps a connection to Dhoop just for this; Dhoop still can't start a session without your access.
+- **A problem that blinks is the same problem.** An integration that keeps retrying, or anything that clears for less than 30 minutes, keeps its start time instead of counting as new each time.
+- **New versions of Dhoop Support arrive within minutes**, if Auto update is on for it (it's turned on at setup). When Dhoop publishes a release, it tells your home, and Home Assistant installs it with a backup, instead of in a day or two. Never during a support session or another update. This follows your Auto update setting, not Dhoop's access: turn Auto update off and nothing changes. Dhoop sends a new release to its test home first, then to the next homes only once the ones before have run it for an hour.
+- **Update fixes say what really happened.** Updates a technician approves together now run one at a time (Home Assistant refused them when they ran at once). An install Home Assistant refuses is reported as refused, and one that worked isn't reported as failed just because Home Assistant showed the new version a few minutes later. A technician can also install an app's update without the backup Home Assistant takes first, for an app with a lot of data such as Frigate.
+- **Long backups are waited for.** A full backup that takes over half an hour (with camera recordings, say) is no longer reported as timed out while it's still running.
+- **An OS update that needs a reboot gets one.** If Home Assistant OS installs an update but waits for a reboot, the add-on reboots the Mini PC to finish it.
+- **No false "restarted 8 times".** One restart of Home Assistant, or the restarts an approved update makes, no longer count as several.
+- **Support stays on after a reboot.** If the add-on reached Home Assistant before Home Assistant had restored the Support switch, it read that as you turning Support off. It now waits for Home Assistant to finish starting.
+- **Opening Home Assistant for a technician works after a restart.** Dhoop's dashboard no longer shows the remote view as open when the add-on's end of it went with a restart.
+- **Updates of custom integrations from Home Assistant's built-in Marketplace** (which took over HACS in 2026.11) are part of maintenance updates again.
+- **An ignore list for this home.** Ignore a problem from the Watchdog card (or Dhoop does it for you): a TV box you switch off with the TV, say. The watchdog stops reporting it, to you and to Dhoop. Each device that's been offline for over an hour is now its own line, so you can ignore just that one. You can take anything off the list again.
+
 ## 0.10.0
 
 The assistant can now use OpenRouter, so Dhoop can change models without a new release.
