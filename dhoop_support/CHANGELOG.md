@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.12.0
+
+Dhoop no longer takes backups of your home, and can update Dhoop Support when you allow it.
+
+- **No backups from Dhoop.** Updates, from Dhoop or in the maintenance window, install without a backup, and the watchdog no longer warns about old or local-only backups. Keep your own, for example with Home Assistant Cloud. The nightly "Dhoop memory" backup of this add-on alone stays.
+- **Dhoop Support updates with your OK.** Tick "Dhoop may update Dhoop Support any time" on the Updates card, and new versions install as soon as Dhoop releases them. Otherwise Dhoop asks first: your approver phones get Allow and Deny for that one update, which gives Dhoop no access to your home.
+- **Security updates.** If your Home Assistant is older than the oldest version Dhoop's fleet should run (2026.12.2, which fixed the flaw that made Nabu Casa cut remote access), the watchdog says it needs a security update.
+- **With Access Off but problem reports on**, Dhoop can ask your approver phones for access to fix a problem it was told about.
+- **The weekly check only looks.** It tells you what updates are waiting, and Dhoop sees them as a problem; it never opens a session.
+- **A ticket closes when its session ends**, including one that timed out, so old tickets don't pile up.
+- **Repairs name their integration**, so "Repairs to look at" says which one.
+
 ## 0.11.0
 
 The watchdog now reports problems to Dhoop instead of opening support sessions, so one problem no longer turns into many tickets.
