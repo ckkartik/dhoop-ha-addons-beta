@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.4
+
+- Offline devices are named as Home Assistant names the device ("ARISS Demo Kit"), not after one of its entities ("ARISS Demo Kit Temperature 0").
+
 ## 0.12.3
 
 - **Ignore one device of a group.** When several devices are offline together ("6 MQTT devices offline"), the watchdog lists them under the problem, each with **Ignore this device**, in the panel and on Dhoop's dashboard. An ignored device leaves the group, so the rest are still reported; a test device left unplugged no longer hides a real one.
