@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.14.0
+
+- **Remote access through Dhoop, for homes without Nabu Casa.** The owner can turn on, in the panel, an address of the home's own, `https://<site>-home.<Dhoop's domain>`, that opens Home Assistant from anywhere, for example in the Home Assistant app away from home. Only the owner can turn it on or off; Dhoop never uses it, and Home Assistant's own login is the only gate. It's separate from Dhoop's support access, which is unchanged. Where Nabu Casa already gives the home remote access, the panel says so and offers no switch.
+- Turning it on changes Home Assistant's web server settings in one save, after the owner confirms, and Home Assistant restarts once: it takes each visitor's real address from this add-on (so users set to local network only, such as `dhoop`, can't sign in from outside) and bans an address after 5 failed logins where it banned none. The add-on confirms the new settings only once Home Assistant really takes them; otherwise Home Assistant goes back to the old ones by itself within 5 minutes. Home Assistant's Internet URL becomes the address; turning it off puts the old one back. If the settings change later, the address closes and the panel says why. Needs Home Assistant 2026.11 or newer.
+- The add-on makes the address's key and keeps it; Dhoop's server stores only its hash. Turning it off deletes the key.
+- Once Home Assistant trusts the add-on, the secure local address passes each phone's own address on the home network, and Dhoop's support tunnel shows Home Assistant a loopback address (still local, for the `dhoop` user), so five wrong passwords ban that phone or that tunnel, never the add-on.
+- The add-on reports whether Nabu Casa gives the home remote access (yes or no only, never the account), so Dhoop's dashboard shows it. Needs server 0.15.0 (protocol 6).
+
 ## 0.13.0
 
 - **Secure local address.** Dhoop can give the home `https://<site>-local.<Dhoop's domain>` on the home network, so the doorbell's microphone works in the Home Assistant app at home without Nabu Casa. The add-on makes the private key (it never leaves the home), Dhoop's server sets the DNS name and gets the Let's Encrypt certificate and renews it, and the add-on serves Home Assistant on it, on port 443 (8443 if 443 is taken). It answers devices on the home network only. The owner sees it in the panel and can turn it off, which deletes the key and certificate. Needs server 0.14.0 (protocol 5).
