@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.1
+
+- **A Home Assistant or OS update approved in a session is reported as it went.** When the update restarted Home Assistant a moment after it started, the fix was reported failed ("not connected to Home Assistant") even though the update installed. It now waits for Home Assistant to come back and checks the version then.
+
 ## 0.12.0
 
 Dhoop no longer takes backups of your home, and can update Dhoop Support when you allow it.
