@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.3
+
+- **Ignore one device of a group.** When several devices are offline together ("6 MQTT devices offline"), the watchdog lists them under the problem, each with **Ignore this device**, in the panel and on Dhoop's dashboard. An ignored device leaves the group, so the rest are still reported; a test device left unplugged no longer hides a real one.
+
 ## 0.12.2
 
 - **Dhoop can always ask.** With Access Off, Dhoop still can't get in, but the add-on now keeps a small connection that carries only access requests and Dhoop Support's own updates (and, with Auto-support on, the problem list). So Dhoop can send your approver phones an access request, or ask to update Dhoop Support, even with Access Off. Nothing about your home goes over it.
