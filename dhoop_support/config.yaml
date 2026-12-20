@@ -1,5 +1,5 @@
 name: Dhoop Support
-version: "0.12.4"
+version: "0.13.0"
 slug: dhoop_support
 url: https://github.com/ckkartik/dhoop-ha-addons-beta
 image: ghcr.io/ckkartik/{arch}-dhoop-support
@@ -17,6 +17,10 @@ panel_title: Dhoop Support
 hassio_api: true
 hassio_role: manager
 watchdog: http://[HOST]:[PORT:8099]/health
+ports:
+  443/tcp: null
+ports_description:
+  443/tcp: Secure local address for the home network (set up by Dhoop)
 backup_exclude:
   - "raw/*"
 options:

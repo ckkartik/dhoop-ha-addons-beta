@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.0
+
+- **Secure local address.** Dhoop can give the home `https://<site>-local.<Dhoop's domain>` on the home network, so the doorbell's microphone works in the Home Assistant app at home without Nabu Casa. The add-on makes the private key (it never leaves the home), Dhoop's server sets the DNS name and gets the Let's Encrypt certificate and renews it, and the add-on serves Home Assistant on it, on port 443 (8443 if 443 is taken). It answers devices on the home network only. The owner sees it in the panel and can turn it off, which deletes the key and certificate. Needs server 0.14.0 (protocol 5).
+
 ## 0.12.4
 
 - Offline devices are named as Home Assistant names the device ("ARISS Demo Kit"), not after one of its entities ("ARISS Demo Kit Temperature 0").
