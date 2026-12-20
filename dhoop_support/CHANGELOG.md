@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.2
+
+- **Dhoop can always ask.** With Access Off, Dhoop still can't get in, but the add-on now keeps a small connection that carries only access requests and Dhoop Support's own updates (and, with Auto-support on, the problem list). So Dhoop can send your approver phones an access request, or ask to update Dhoop Support, even with Access Off. Nothing about your home goes over it.
+- The panel no longer fails to open with Access Off and Auto-support on.
+
 ## 0.12.1
 
 - **A Home Assistant or OS update approved in a session is reported as it went.** When the update restarted Home Assistant a moment after it started, the fix was reported failed ("not connected to Home Assistant") even though the update installed. It now waits for Home Assistant to come back and checks the version then.
