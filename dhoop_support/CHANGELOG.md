@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.1
+
+- **No more "offline" alerts for things that aren't devices.** A Browser Mod browser (such as a phone with the dashboard open) is offline whenever the dashboard is closed, and a speaker group (Alexa's "Everywhere", a Google Cast group) whenever Home Assistant loses track of it. The watchdog now leaves both out of its offline checks, so they never show as problems or count towards a group of offline devices.
+
 ## 0.14.0
 
 - **Remote access through Dhoop, for homes without Nabu Casa.** The owner can turn on, in the panel, an address of the home's own, `https://<site>-home.<Dhoop's domain>`, that opens Home Assistant from anywhere, for example in the Home Assistant app away from home. Only the owner can turn it on or off; Dhoop never uses it, and Home Assistant's own login is the only gate. It's separate from Dhoop's support access, which is unchanged. Where Nabu Casa already gives the home remote access, the panel says so and offers no switch.
