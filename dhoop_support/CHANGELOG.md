@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.2
+
+- **No more "offline" alerts for Marketplace (HACS) downloads.** A download such as SmartIR isn't a device in the home, but it was reported as offline when Home Assistant couldn't read its update. The watchdog now leaves downloads out of its offline checks; their updates still show.
+- **A quieter log.** A phone or screen disconnecting from the secure local address, Dhoop's remote link or a support session while Home Assistant was still sending to it no longer logs an error.
+
 ## 0.14.1
 
 - **No more "offline" alerts for things that aren't devices.** A Browser Mod browser (such as a phone with the dashboard open) is offline whenever the dashboard is closed, and a speaker group (Alexa's "Everywhere", a Google Cast group) whenever Home Assistant loses track of it. The watchdog now leaves both out of its offline checks, so they never show as problems or count towards a group of offline devices.
