@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.4
+
+- **Ignore one low battery.** The watchdog lists each device with a low battery under the problem, with its own **Ignore this device**, in the panel and on Dhoop's dashboard. A device that reports a wrong level no longer hides the others, and it's still reported if it goes offline. Needs server 0.16.2.
+
 ## 0.14.3
 
 - **The panel stays where you were.** Pressing a button no longer takes the page back to the top. An error is shown at the bottom of the screen when the top is out of view.
