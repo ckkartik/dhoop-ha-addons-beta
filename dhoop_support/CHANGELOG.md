@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.3
+
+- **The panel stays where you were.** Pressing a button no longer takes the page back to the top. An error is shown at the bottom of the screen when the top is out of view.
+- **Dhoop's dashboard catches up after a dropped connection.** Sessions, tickets and fixes of the last day are sent again on each connect, so a message lost with the connection no longer leaves the dashboard out of date.
+
 ## 0.14.2
 
 - **No more "offline" alerts for Marketplace (HACS) downloads.** A download such as SmartIR isn't a device in the home, but it was reported as offline when Home Assistant couldn't read its update. The watchdog now leaves downloads out of its offline checks; their updates still show.
