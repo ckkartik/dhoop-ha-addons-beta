@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.0
+
+- **Dhoop Support notices when Home Assistant itself stops.** Until now everything here needed Home Assistant, so nobody heard when it was gone. It now checks every minute without it, and notes when it stopped, when it was back, how full the disk is and whether Home Assistant is upgrading its database. A restart Dhoop asked for, or an update, doesn't count as a stop.
+- **You choose what Dhoop may do then**, on the new card **If Home Assistant stops**: "Dhoop may restart it" (even with Dhoop's access Off), "Call me first" or "Don't restart it". Nothing is ticked in advance, and until you choose, Dhoop won't restart it. The first two also let this home tell Dhoop about a stop with Auto-support off. Only the owner can choose.
+- **Restarting is careful.** Nothing restarts by itself. This home refuses a restart without your choice, while Home Assistant runs, during a database upgrade, with a full disk, and after two tries.
+- **You get one message when it's back**: when it stopped, when it returned and who restarted it. A short stop that Home Assistant fixes itself is only listed under Activity.
+- Needs server 0.17.0 (protocol 7).
+
 ## 0.14.4
 
 - **Ignore one low battery.** The watchdog lists each device with a low battery under the problem, with its own **Ignore this device**, in the panel and on Dhoop's dashboard. A device that reports a wrong level no longer hides the others, and it's still reported if it goes offline. Needs server 0.16.2.
