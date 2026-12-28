@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.16.0
+
+- **Dhoop's login can sleep.** Once Dhoop turns this on for your home, the password of the `dhoop` login works only while Dhoop is helping you. Between sessions it's a random one nobody has seen. In a session, a technician gets a one-time password: with Open HA, until it's closed, or for a visit to your home, for up to 8 hours. Dhoop Support itself keeps working, because it uses a key of its own.
+- **A new card, Dhoop's login,** shows whether it's asleep or who is using it, and when it was last used. You can always set a password for it yourself in Home Assistant.
+- **A window left open isn't an attack.** A window that was signed out tries its old key again, and Home Assistant could then ban the address Dhoop's technicians use. Dhoop Support now clears those tries for its own login.
+- **Pressing Open HA twice works.** The second press used to close the new window at once.
+- **Forget everything** also deletes this home's history at Dhoop, and what Dhoop wrote down about it. Needs server 0.18.0.
+- Needs server 0.18.0 for the login (protocol 8). Nothing changes in your home until Dhoop turns it on.
+
 ## 0.15.1
 
 - **A stop is timed from when it happened.** When Home Assistant stopped within a few minutes of Dhoop Support itself starting, the stop was recorded from Dhoop Support's start, a few minutes too early.
