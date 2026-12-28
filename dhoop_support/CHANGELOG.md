@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.15.1
+
+- **A stop is timed from when it happened.** When Home Assistant stopped within a few minutes of Dhoop Support itself starting, the stop was recorded from Dhoop Support's start, a few minutes too early.
+- **The message afterwards gives the time of Dhoop's restart**, because it isn't always what brought Home Assistant back.
+
 ## 0.15.0
 
 - **Dhoop Support notices when Home Assistant itself stops.** Until now everything here needed Home Assistant, so nobody heard when it was gone. It now checks every minute without it, and notes when it stopped, when it was back, how full the disk is and whether Home Assistant is upgrading its database. A restart Dhoop asked for, or an update, doesn't count as a stop.
