@@ -1,5 +1,5 @@
 name: Dhoop Support
-version: "0.16.0"
+version: "0.17.0"
 slug: dhoop_support
 url: https://github.com/ckkartik/dhoop-ha-addons-beta
 image: ghcr.io/ckkartik/{arch}-dhoop-support
@@ -17,10 +17,6 @@ panel_title: Dhoop Support
 hassio_api: true
 hassio_role: manager
 watchdog: http://[HOST]:[PORT:8099]/health
-breaking_versions:
-  - "0.15.0"
-  - "0.15.1"
-  - "0.16.0"
 ports:
   443/tcp: null
 ports_description:

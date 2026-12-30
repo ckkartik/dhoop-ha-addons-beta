@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.0
+
+- **Every wall switch reports.** Some Zigbee switch modules work from Home Assistant but never tell it when someone presses them at the wall. Home Assistant then shows the wrong state, and scenes skip that light. The watchdog now finds Tuya modules, and modules with custom firmware, that aren't set up to report, also when one is added or paired again. It names them in one warning, and each can be ignored on its own.
+- **Set up reporting**, a new fix that a Dhoop technician approves: it adds what's missing (presses, on and off, and power where the module measures it), then asks each module to confirm. It switches nothing.
+- **Switch test**, a new page under **Wall switches**: walk round and press every switch, and each is ticked once Home Assistant hears it. Home Assistant can also switch each light for a moment, ask the module what it really did, and put it back. Geysers, motors, gates, locks and the like are left out unless you press their own button. It works for ZHA and Wi-Fi switches too.
+- A module that's replaced, paired again or flashed has to be tested again.
+- Dhoop's dashboard shows how many modules are tested, such as "20 of 21": counts only, no names. Needs server 0.19.0 (protocol 9).
+
 ## 0.16.0
 
 - **Dhoop's login can sleep.** Once Dhoop turns this on for your home, the password of the `dhoop` login works only while Dhoop is helping you. Between sessions it's a random one nobody has seen. In a session, a technician gets a one-time password: with Open HA, until it's closed, or for a visit to your home, for up to 8 hours. Dhoop Support itself keeps working, because it uses a key of its own.
